@@ -1,11 +1,12 @@
-import express from "express";
 
-const app = express();
+import app from "./app.js";
+import { env } from "./config/env.js";
 
-app.get("/", (req, res) => {
-    res.send("Welcome to EventHive!");
-});
-
-app.listen(5000, () => {
-    console.log("Server is running on port 5000");
+app.listen(env.PORT, () => {
+  console.log(
+    `EventHive server running on port ${env.PORT}`
+  );
+  console.log(
+    `Environment: ${env.NODE_ENV}`
+  );
 });

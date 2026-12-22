@@ -1,0 +1,22 @@
+
+import express from "express";
+
+import healthRouter from "./routes/health.routes.js";
+import notFoundHandler from "./middleware/not-found.middleware.js";
+import errorHandler from "./middleware/error.middleware.js";
+
+const app = express();
+
+// Global middleware
+app.use(express.json());
+
+// API routes
+app.use("/api/v1/health", healthRouter);
+
+// Handle unknown routes
+app.use(notFoundHandler);
+
+// Centralized error handling
+app.use(errorHandler);
+
+export default app;
