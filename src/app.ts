@@ -1,7 +1,7 @@
-
 import express from "express";
 
 import healthRouter from "./routes/health.routes.js";
+import authRouter from "./modules/auth/auth.routes.js";
 import notFoundHandler from "./middleware/not-found.middleware.js";
 import errorHandler from "./middleware/error.middleware.js";
 
@@ -12,6 +12,7 @@ app.use(express.json());
 
 // API routes
 app.use("/api/v1/health", healthRouter);
+app.use("/api/v1/auth", authRouter);
 
 // Handle unknown routes
 app.use(notFoundHandler);
